@@ -34,3 +34,5 @@ pnpm dev
 - 원격 반영은 `pnpm exec supabase db push --linked`로 진행합니다. 프리뷰 환경에는 별도 테스트 DB와 비밀값을 사용하세요.
 - Vercel 프로젝트에 서버용 DATABASE_URL과 PAYLOAD_SECRET을 등록합니다. Node.js는 24.x, 빌드 명령은 `pnpm build`입니다.
 - 로컬 검증은 `pnpm typecheck`, `pnpm build` 순으로 진행합니다.
+
+GitHub의 `main` 브랜치에 푸시하면 Vercel의 `hwanjunys-projects/supa-portfolio` 프로젝트가 운영 배포를 시작합니다.
