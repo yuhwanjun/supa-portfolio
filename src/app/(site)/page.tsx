@@ -4,12 +4,6 @@ import config from '@payload-config';
 
 export const dynamic = 'force-dynamic';
 
-const menu = [
-  { photo: 'classic', tag: 'BEST SELLER', en: 'CLASSIC DOUBLE', name: '클래식 더블', price: '9,800', copy: '두 장의 스매시 패티와 진한 체다치즈. 번클럽의 가장 완벽한 시작.' },
-  { photo: 'bacon', tag: 'CLUB PICK', en: 'SMOKY BACON', name: '스모키 베이컨', price: '11,300', copy: '바삭한 베이컨, 깊은 스모키 바비큐 소스. 한 입 가득 쌓아 올린 풍미.' },
-  { photo: 'chicken', tag: 'SPICY', en: 'HOT CRISPY CHICKEN', name: '핫 크리스피 치킨', price: '9,300', copy: '바삭하게 튀긴 치킨에 매콤한 킥. 자꾸만 생각나는 기분 좋은 자극.' },
-];
-
 const values = [
   ['매일 신선하게', '냉동하지 않은 100% 소고기. 좋은 재료는 맛으로 말하니까.'],
   ['주문하면, 그때부터', '미리 만들어 두지 않아요. 가장 맛있는 순간에 만나요.'],
@@ -19,6 +13,9 @@ const values = [
 export default async function Portfolio() {
   const cms = await getPayload({ config });
   const { docs: projects } = await cms.find({ collection: 'projects', pagination: false, sort: 'slug', overrideAccess: false });
+  const { docs: menu } = await cms.find({
+    collection: 'burgers', pagination: false, sort: ['sortOrder', 'id'], overrideAccess: false,
+  });
   return (
     <>
       <header className="nav wrap" id="top">
@@ -43,10 +40,11 @@ export default async function Portfolio() {
         <section id="menu" className="wrap block">
           <p className="eyebrow red">MEET YOUR NEXT FAVORITE</p>
           <div className="section-head"><h2>THE CLUB CLASSICS</h2><p>취향은 달라도, 맛있는 건 통하니까.</p></div>
-          <div className="menu-grid">{menu.map(item => <article key={item.photo}>
-            <figure><Image src={'/bun-club/' + item.photo + '.jpg'} alt={item.name} width={422} height={285} sizes="(max-width: 700px) 100vw, 31vw" /><span className="label">{item.tag}</span></figure>
-            <p className="eyebrow red">{item.en}</p><div className="item-heading"><h3>{item.name}</h3><b>₩{item.price}</b></div><p className="description">{item.copy}</p>
+          <div className="menu-grid">{menu.map(item => <article key={item.id}>
+            <figure><Image src={item.imageUrl} unoptimized alt={item.name} width={422} height={285} sizes="(max-width: 700px) 100vw, 31vw" />{item.badge && <span className="label">{item.badge}</span>}</figure>
+            <p className="eyebrow red">{item.englishName}</p><div className="item-heading"><h3>{item.name}</h3><b>₩{item.price.toLocaleString('ko-KR')}</b></div><p className="category">{item.category}</p><p className="description">{item.description}</p>
           </article>)}</div>
+          {!menu.length && <p>메뉴를 준비하고 있습니다.</p>}
         </section>
         <section id="story" className="story">
           <div className="story-photo"><Image src="/bun-club/kitchen.jpg" alt="뜨거운 철판 위에서 패티를 눌러 굽는 주방" fill sizes="(max-width: 700px) 100vw, 49vw" /></div>

@@ -36,3 +36,9 @@ pnpm dev
 - 로컬 검증은 `pnpm typecheck`, `pnpm build` 순으로 진행합니다.
 
 GitHub의 `main` 브랜치에 푸시하면 Vercel의 `hwanjunys-projects/supa-portfolio` 프로젝트가 운영 배포를 시작합니다.
+
+## 버거 메뉴 편집
+
+로그인 후 /admin의 **버거 메뉴**에서 이름, 영문 이름, 종류, 원화 가격, 설명, 배지, 이미지 주소를 편집합니다. 가격은 0 이상의 정수로 입력합니다. 이미지 주소에는 공개 HTTPS 이미지 URL 또는 기존 사이트 이미지 경로를 넣습니다. 현재 이미지 경로는 /bun-club/classic.jpg, /bun-club/bacon.jpg, /bun-club/chicken.jpg입니다. 이미지 파일 업로드는 지원하지 않습니다.
+
+정렬 순서가 작은 메뉴부터 표시하며, 같은 순서에서는 생성된 ID 순으로 표시합니다. 공개 메뉴에 표시를 해제하면 비로그인 방문자에게 노출되지 않습니다. 메뉴를 모두 숨기거나 삭제하면 준비 중 안내가 표시됩니다. 공개 페이지는 매 요청마다 Payload Local API로 메뉴를 읽습니다.

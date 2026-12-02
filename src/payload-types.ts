@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     users: User;
+    burgers: Burger;
     projects: Project;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -77,6 +78,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    burgers: BurgersSelect<false> | BurgersSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -145,6 +147,27 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "burgers".
+ */
+export interface Burger {
+  id: number;
+  name: string;
+  englishName?: string | null;
+  category: string;
+  price: number;
+  description?: string | null;
+  badge?: string | null;
+  /**
+   * 기존 이미지 경로(/bun-club/classic.jpg) 또는 공개 HTTPS 이미지 주소를 입력하세요.
+   */
+  imageUrl: string;
+  visible: boolean;
+  sortOrder: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
 export interface Project {
@@ -182,6 +205,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'burgers';
+        value: number | Burger;
       } | null)
     | ({
         relationTo: 'projects';
@@ -251,6 +278,23 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "burgers_select".
+ */
+export interface BurgersSelect<T extends boolean = true> {
+  name?: T;
+  englishName?: T;
+  category?: T;
+  price?: T;
+  description?: T;
+  badge?: T;
+  imageUrl?: T;
+  visible?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

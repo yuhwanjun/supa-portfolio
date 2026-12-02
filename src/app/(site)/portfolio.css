@@ -88,3 +88,6 @@ footer p { margin-top: 10px; }
   .visit { gap: 30px; }
   .values p { max-width: none; }
 }
+.category { margin-top: 10px; font-size: 13px; color: #514e43; }
+.menu-grid figure { aspect-ratio: 422 / 285; }
+.menu-grid img { height: 100%; object-fit: cover; }
