@@ -1,0 +1,51 @@
+{
+  "name": "supa-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24.22.3 <25"
+  },
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:check": "node --env-file-if-exists=.env.local scripts/check-supabase.mjs"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@supabase/supabase-js": "^2",
+    "graphql": "^16.8.1",
+    "next": "^16.4.6",
+    "payload": "3.94.2",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "supabase": "^2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "supabase",
+      "sharp",
+      "@parcel/watcher"
+    ],
+    "executionEnv": {
+      "nodeVersion": "24.22.3"
+    },
+    "overrides": {
+      "undici@7.30.1": "7.30.3"
+    }
+  },
+  "type": "module"
+}
